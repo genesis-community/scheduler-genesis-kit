@@ -1,4 +1,4 @@
-package Genesis::Hook::CloudConfig::Scheduler v1.0.1;
+package Genesis::Hook::CloudConfig::Scheduler v1.1.0;
 
 use v5.20;
 use warnings;

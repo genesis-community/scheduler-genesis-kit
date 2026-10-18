@@ -1,4 +1,4 @@
-package Genesis::Hook::Addon::Scheduler::BindScheduler v1.0.1;
+package Genesis::Hook::_addonBindScheduler::Scheduler v1.1.0;
 
 # ============================================================================
 # DISABLED: This addon is prefixed with _ to disable it from being listed.
