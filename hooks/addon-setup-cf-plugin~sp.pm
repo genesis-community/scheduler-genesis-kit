@@ -1,4 +1,4 @@
-package Genesis::Hook::Addon::Scheduler::SetupCFPlugin v1.0.1;
+package Genesis::Hook::Addon::Scheduler::SetupCFPlugin v2.0.0;
 
 use v5.20;
 use warnings;    # Genesis min perl version is 5.20
@@ -76,7 +76,7 @@ sub perform {
 
 	# Construct download URL
 	# Note: GitHub release assets use format: ocf-scheduler-cf-plugin-1.2.0+linux.amd64
-	# The version string from the API includes 'v' prefix (e.g., 'v1.2.0'), so we strip it.
+	# The version string from the API includes 'v' prefix (e.g., 'v2.0.0'), so we strip it.
 	# The 2.0.0 release was tagged 'v-2.0.0' while its assets read '2.0.0', so the
 	# dash goes too; the download URL below keeps the tag exactly as published.
 	my $version_no_v = $version;
