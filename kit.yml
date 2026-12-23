@@ -49,8 +49,8 @@ provided:
           prompt: "Port for the external Postgresql Database"
           default: "5432"
         sslmode:
-          prompt: "SSL Mode for the external Postgresql Database (disable/enable)"
-          default: "disable"
+          prompt: "SSL Mode for the external Postgresql Database (disable, allow, prefer, require, verify-ca or verify-full)"
+          default: "verify-full"
         database:
           prompt: "Database for the external Postgresql Database"
           default: "postgres"

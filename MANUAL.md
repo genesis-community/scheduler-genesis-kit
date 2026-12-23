@@ -133,8 +133,10 @@ When using the `external-postgres` feature:
 - `pg_password`: Database password
 - `pg_hostname`: Database hostname or IP
 - `pg_port`: Database port (default: "5432")
-- `pg_sslmode`: SSL mode for the connection (default: "disable")
+- `pg_sslmode`: SSL mode for the connection, see below
 - `pg_database`: Database name (default: "scheduler")
+
+Use `verify-full` for the SSL mode: it encrypts the connection and checks that it reaches the right server. The scheduler's VM has to trust the CA of the database's certificate, and the hostname has to be a name in that certificate. `verify-ca` skips the check of the name, and `require` encrypts without checking the server at all. `disable`, `allow` and `prefer` can send the password and the data without encryption. The scheduler does not start with any other value.
 
 ### Deployment Examples
 
@@ -195,12 +197,12 @@ Make sure to set up your vault accordingly:
 
 ```bash
 # safe asks for the password
-safe set secret/myenv/ocf-scheduler/db \
+safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-postgres-server.example.com" \
   port="5432" \
   username="scheduler" \
   scheme="postgres://" \
-  sslmode="disable" \
+  sslmode="verify-full" \
   database="scheduler" \
   password
 ```

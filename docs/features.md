@@ -23,7 +23,7 @@ params:
   pg_password: "superSecretPassword"
   pg_hostname: "my-database-host.example.com"
   pg_port:     "5432"
-  pg_sslmode:  "disable"
+  pg_sslmode:  "verify-full"
   pg_database: "scheduler"
 ```
 
@@ -40,25 +40,25 @@ features:
 **Vault configuration:**
 ```bash
 # safe asks for the password
-safe set secret/myenv/ocf-scheduler/db \
+safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-database-host.example.com" \
   port="5432" \
   username="scheduler" \
   scheme="postgres://" \
-  sslmode="disable" \
+  sslmode="verify-full" \
   database="scheduler" \
   password
 ```
 
 The following vault paths are used:
 ```
-secret/$env/ocf-scheduler/db:scheme
-secret/$env/ocf-scheduler/db:username
-secret/$env/ocf-scheduler/db:password
-secret/$env/ocf-scheduler/db:hostname
-secret/$env/ocf-scheduler/db:port
-secret/$env/ocf-scheduler/db:sslmode
-secret/$env/ocf-scheduler/db:database
+secret/$env/ocf-scheduler/db/scheduler:scheme
+secret/$env/ocf-scheduler/db/scheduler:username
+secret/$env/ocf-scheduler/db/scheduler:password
+secret/$env/ocf-scheduler/db/scheduler:hostname
+secret/$env/ocf-scheduler/db/scheduler:port
+secret/$env/ocf-scheduler/db/scheduler:sslmode
+secret/$env/ocf-scheduler/db/scheduler:database
 ```
 
 ### `cf-route-registrar`
