@@ -190,7 +190,7 @@ You can use the scheduler API directly from your application for more advanced s
 
 The scheduler uses CF UAA for authentication. You need a valid CF OAuth token.
 
-The examples below send passwords and tokens, so they verify the server's certificate. If a private CA signed it, add `--cacert /path/to/ca.pem` to each `curl` command. Do not use `-k`: it lets someone on the network read what you send.
+The examples below send passwords and tokens, so they verify the server's certificate. If a private CA signed it, add `--cacert /path/to/ca.pem` to each `curl` command. Do not use `-k`: it lets someone on the network read what you send. They pass each token in a file descriptor (`@<(...)`, in bash and zsh), so that it is on no command line.
 
 #### Get a Token Using CF CLI
 
@@ -206,7 +206,7 @@ This returns: `bearer eyJhbGci...`
 ```bash
 # Using CF user credentials. Type the password at `read`; curl gets it on
 # stdin, so it is on no command line.
-read -rs CF_USER_PASSWORD
+IFS= read -rs CF_USER_PASSWORD
 printf '%s' "${CF_USER_PASSWORD}" | curl -X POST -u "cf:" \
   -d "grant_type=password" \
   --data-urlencode "username=USERNAME" \
@@ -249,7 +249,7 @@ APP_GUID=$(cf app my-app --guid)
 
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   -d '{
     "name": "api-created-job",
     "command": "rake db:cleanup",
@@ -279,7 +279,7 @@ SPACE_GUID=$(cf space dev --guid)
 TOKEN=$(cf oauth-token)
 
 curl -X GET \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   https://scheduler.<cf-system-domain>/jobs?space_guid=${SPACE_GUID}
 ```
 
@@ -291,7 +291,7 @@ TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
 curl -X GET \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}
 ```
 
@@ -304,7 +304,7 @@ JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
 curl -X POST \
   -H "Content-Type: application/json" \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   -d '{
     "enabled": true,
     "expression": "0 2 * * *",
@@ -321,7 +321,7 @@ TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
 curl -X POST \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}/execute
 ```
 
@@ -333,7 +333,7 @@ TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
 curl -X DELETE \
-  -H "Authorization: ${TOKEN}" \
+  -H @<(printf 'Authorization: %s' "${TOKEN}") \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}
 ```
 

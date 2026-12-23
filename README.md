@@ -117,14 +117,15 @@ By default, an internal (colocated) PostgreSQL database is deployed. You can con
 
 Add credentials to vault:
 ```bash
+# safe asks for the password
 safe set secret/myenv/ocf-scheduler/db \
   hostname="my-database-host.example.com" \
   port="5432" \
   username="scheduler" \
-  password="superSecretPassword" \
   scheme="postgres://" \
   sslmode="disable" \
-  database="scheduler"
+  database="scheduler" \
+  password
 ```
 
 #### Using the `external-postgres` feature:
