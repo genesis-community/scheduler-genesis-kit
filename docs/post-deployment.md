@@ -255,7 +255,7 @@ curl -X POST \
     "command": "rake db:cleanup",
     "app_guid": "'${APP_GUID}'"
   }' \
-  https://scheduler.<cf-system-domain>/jobs?app_guid=${APP_GUID}
+  "https://scheduler.<cf-system-domain>/jobs?app_guid=${APP_GUID}"
 ```
 
 Response:
@@ -280,7 +280,7 @@ TOKEN=$(cf oauth-token)
 
 curl -X GET \
   -H @<(printf 'Authorization: %s' "${TOKEN}") \
-  https://scheduler.<cf-system-domain>/jobs?space_guid=${SPACE_GUID}
+  "https://scheduler.<cf-system-domain>/jobs?space_guid=${SPACE_GUID}"
 ```
 
 #### Getting Job Details via API

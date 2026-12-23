@@ -481,6 +481,8 @@ To upgrade to a newer version:
    genesis deploy myenv
    ```
 
+The internal PostgreSQL used to have a fixed password. The next deploy changes it to the one that the kit generated in vault, at `role:password` under the environment's path. The scheduler gets the new one in the same deploy. Give it to anything else that connects to that database, such as a backup job.
+
 ### Monitoring
 
 Monitor the scheduler service by:
