@@ -62,7 +62,10 @@ sub perform {
 	}
 
 	if ($self->want_feature("+internal-postgres")) {
-		$self->add_files("manifests/releases/postgres.yml");
+		$self->add_files(qw(
+			manifests/releases/postgres.yml
+			manifests/internal-postgres.yml
+		));
 	} else {
 		$self->add_files("manifests/external-postgres.yml");
 	}

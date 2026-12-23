@@ -44,6 +44,8 @@ genesis do myenv bind-scheduler
 
 The environment must use the `service-broker` feature.
 
+The addon verifies the certificate of the CF API before it logs in, unless `params.skip_ssl_validation` is `true`. If a private CA signed that certificate, the machine that you run the addon on has to trust the CA: `params.ca_certs` reaches only the deployed VMs.
+
 **Requirements:**
 - Cloud Foundry CLI installed on the local machine
 - Admin access to the Cloud Foundry deployment

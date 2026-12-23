@@ -42,6 +42,10 @@ meta:
 
     log_level: (( grab params.log_level || "info" ))
 
+    # Certificates of the CF API and UAA, for the scheduler and the smoke tests
+    ca_certs:            (( grab params.ca_certs || "" ))
+    skip_ssl_validation: (( grab params.skip_ssl_validation || false ))
+
   db:
     scheme:   "postgres://"
     username: "scheduler"
@@ -88,6 +92,8 @@ instance_groups:
           scheduler:
             workers: (( grab meta.scheduler.workers ))
             log_level: (( grab meta.scheduler.log_level ))
+            ca_certs: (( grab meta.scheduler.ca_certs ))
+            skip_ssl_validation: (( grab meta.scheduler.skip_ssl_validation ))
             uaa:
               client_id: (( grab meta.cf.uaa.client_id ))
               client_secret: (( grab meta.cf.uaa.client_secret ))
@@ -129,6 +135,8 @@ instance_groups:
             api: (( grab meta.cf.system.api ))
             organization: (( grab meta.cf.system.org ))
             space: (( grab meta.cf.system.space ))
+            ca_certs: (( grab meta.scheduler.ca_certs ))
+            skip_ssl_validation: (( grab meta.scheduler.skip_ssl_validation ))
 
 update:
   canaries: 1

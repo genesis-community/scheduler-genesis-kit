@@ -1,0 +1,6 @@
+---
+# The postgres job sets this password on every deploy.  It listens on the
+# scheduler VM's network address, so other machines need the password to get in.
+meta:
+  db:
+    password: (( vault meta.vault "/role:password" ))
