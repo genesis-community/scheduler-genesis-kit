@@ -39,7 +39,7 @@ features:
 
 **Vault configuration:**
 ```bash
-safe set secret/myenv/ocf-scheduler/db \
+safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-database-host.example.com" \
   port="5432" \
   username="scheduler" \
@@ -51,13 +51,13 @@ safe set secret/myenv/ocf-scheduler/db \
 
 The following vault paths are used:
 ```
-secret/$env/ocf-scheduler/db:scheme
-secret/$env/ocf-scheduler/db:username
-secret/$env/ocf-scheduler/db:password
-secret/$env/ocf-scheduler/db:hostname
-secret/$env/ocf-scheduler/db:port
-secret/$env/ocf-scheduler/db:sslmode
-secret/$env/ocf-scheduler/db:database
+secret/$env/ocf-scheduler/db/scheduler:scheme
+secret/$env/ocf-scheduler/db/scheduler:username
+secret/$env/ocf-scheduler/db/scheduler:password
+secret/$env/ocf-scheduler/db/scheduler:hostname
+secret/$env/ocf-scheduler/db/scheduler:port
+secret/$env/ocf-scheduler/db/scheduler:sslmode
+secret/$env/ocf-scheduler/db/scheduler:database
 ```
 
 ### `cf-route-registrar`

@@ -165,7 +165,7 @@ params:
 Make sure to set up your vault accordingly:
 
 ```bash
-safe set secret/myenv/ocf-scheduler/db \
+safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-postgres-server.example.com" \
   port="5432" \
   username="scheduler" \
