@@ -1,0 +1,2 @@
+secret/route/tls/old/cf/scheduler/role:
+    password: <!{meta.vault}/role:password!>

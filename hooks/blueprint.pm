@@ -45,6 +45,14 @@ sub perform {
 		$self->add_files("manifests/service-broker.yml");
 	}
 
+	if ($self->want_feature('route-tls')) {
+		bail(
+			"The #c{route-tls} feature requires the #c{cf-route-registrar} or #c{ocfp} " .
+			"feature, because it encrypts the scheduler route."
+		) unless $self->want_feature(qr/^(?:cf-route-registrar|ocfp)$/);
+		$self->add_files("manifests/route-tls.yml");
+	}
+
 	# Add OCFP configuration if needed
 	if ($self->want_feature("ocfp")) {
 		$self->add_files("ocfp/ocfp.yml");
@@ -98,7 +106,7 @@ sub perform {
 
 	# Add any custom ops files
 	foreach my $feature ($self->features) {
-		next if $feature =~ /^(external-postgres.*|cf-route-registrar|ocfp|resolute|service-broker|\+.*)$/;
+		next if $feature =~ /^(external-postgres.*|cf-route-registrar|ocfp|resolute|route-tls|service-broker|\+.*)$/;
 
 		my $ops_file = $self->env->path("ops/$feature.yml");
 		if (-f $ops_file) {

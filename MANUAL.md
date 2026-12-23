@@ -444,6 +444,8 @@ The OCF Scheduler requires a PostgreSQL database. You can use either:
 
 The service integrates with UAA for authentication and authorization. It uses an existing UAA client, `app_scheduler_client`, whose ID and secret come from the CF environment's exodus data. The Cloud Foundry kit defines that client with the `cloud_controller.read`, `cloud_controller.admin`, and `uaa.resource` authorities, so this kit does not create it.
 
+By default the Cloud Foundry router reaches the scheduler over plain HTTP. The `route-tls` feature encrypts that connection. See [docs/features.md](docs/features.md#route-tls) for what it needs.
+
 ### Worker Scaling
 
 The number of workers determines how many concurrent scheduled jobs can be executed. Scale based on your expected workload:

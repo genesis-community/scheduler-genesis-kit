@@ -1,0 +1,17 @@
+---
+# Opt-in TLS between the router and the scheduler, with the certificate that
+# the Cloud Foundry kit issues for scheduler.<system domain>.  The scheduler
+# then refuses plain HTTP, so its route changes in the same deploy.
+- type: replace
+  path: /instance_groups/name=scheduler/jobs/name=scheduler/properties/scheduler/tls?
+  value:
+    certificate: (( vault meta.cf.exodus ":app_scheduler_tls_cert" ))
+    private_key: (( vault meta.cf.exodus ":app_scheduler_tls_key" ))
+- type: remove
+  path: /instance_groups/name=scheduler/jobs/name=route_registrar/properties/route_registrar/routes/name=scheduler/port
+- type: replace
+  path: /instance_groups/name=scheduler/jobs/name=route_registrar/properties/route_registrar/routes/name=scheduler/tls_port?
+  value: 8000 # Scheduler API Port
+- type: replace
+  path: /instance_groups/name=scheduler/jobs/name=route_registrar/properties/route_registrar/routes/name=scheduler/server_cert_domain_san?
+  value: (( concat "scheduler." meta.cf.system.domain ))

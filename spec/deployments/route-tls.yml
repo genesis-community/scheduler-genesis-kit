@@ -1,0 +1,12 @@
+---
+kit:
+  name:    dev
+  version: latest
+  features:
+  - cf-route-registrar
+  - route-tls
+
+genesis:
+  env: route-tls
+
+params: {}

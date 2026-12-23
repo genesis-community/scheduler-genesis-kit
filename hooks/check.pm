@@ -52,6 +52,24 @@ sub perform {
     }
   }
 
+  # The feature encrypts the scheduler route, with a certificate from the CF
+  if ($env->has_feature('route-tls')
+      && !$env->has_feature('cf-route-registrar') && !$env->has_feature('ocfp')) {
+    $env->notify(
+      error => "route-tls feature requires the cf-route-registrar or ocfp feature, because it encrypts the scheduler route [#R{FAILED}]"
+    );
+    $self->{ok} = 0;
+  } elsif ($env->has_feature('route-tls')) {
+    # The manifest reads the exodus data named by these params with ocfp too
+    my $cf = $env->lookup('params.cf_deployment_env', $env->name)."/".$env->lookup('params.cf_deployment_type', 'cf');
+    if (!$env->exodus_lookup('app_scheduler_tls_cert', undef, $cf)) {
+      $env->notify(
+        error => "route-tls feature needs a certificate for the scheduler, which the exodus data of $cf does not have. Deploy the CF with a kit version that exports it, and with its app-scheduler-integration or ocfp feature [#R{FAILED}]"
+      );
+      $self->{ok} = 0;
+    }
+  }
+
   # The broker URL is the scheduler route, so the feature needs the route
   if ($env->has_feature('service-broker')
       && !$env->has_feature('cf-route-registrar') && !$env->has_feature('ocfp')) {

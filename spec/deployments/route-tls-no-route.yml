@@ -1,0 +1,11 @@
+---
+kit:
+  name:    dev
+  version: latest
+  features:
+  - route-tls
+
+genesis:
+  env: route-tls-no-route
+
+params: {}

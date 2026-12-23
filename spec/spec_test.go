@@ -59,6 +59,35 @@ var _ = Describe("Scheduler Kit", func() {
 		})
 	})
 
+	Describe("route-tls", func() {
+		Test(Environment{
+			Name:        "route-tls",
+			Exodus:      "route-tls",
+			CloudConfig: "aws",
+			CPI:         "aws",
+		})
+		Test(Environment{
+			Name:        "route-tls-no-route",
+			CloudConfig: "aws",
+			CPI:         "aws",
+			OutputMatchers: OutputMatchers{
+				GenesisAddSecrets: ContainSubstring("feature requires the"),
+				GenesisCheck:      ContainSubstring("feature requires the"),
+				GenesisManifest:   ContainSubstring("feature requires the"),
+			},
+		})
+		Test(Environment{
+			Name:        "route-tls-old-cf",
+			Exodus:      "route-tls-old-cf",
+			CloudConfig: "aws",
+			CPI:         "aws",
+			OutputMatchers: OutputMatchers{
+				GenesisCheck:    ContainSubstring("Deploy the CF with a kit version that exports it"),
+				GenesisManifest: ContainSubstring("app_scheduler_tls_cert"),
+			},
+		})
+	})
+
 	Describe("resolute", func() {
 		Test(Environment{
 			Name:        "resolute",
