@@ -1,0 +1,2 @@
+secret/certificates/scheduler/role:
+    password: <!{meta.vault}/role:password!>

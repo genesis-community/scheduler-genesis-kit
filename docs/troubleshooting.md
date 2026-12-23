@@ -27,7 +27,11 @@ This guide helps troubleshoot common issues with the OCF Scheduler deployment an
      - Check that CF exodus data is available in Vault
      - Ensure CF system domain is accessible
 
-3. **Resource Allocation Issues**
+3. **Certificate Issues**
+   - **Symptom**: The scheduler stops at startup with "failed to verify certificate" in its log
+   - **Solution**: Set `params.ca_certs` to the CA that signed the certificates of the CF API and UAA. See [Certificates](../MANUAL.md#certificates)
+
+4. **Resource Allocation Issues**
    - **Symptom**: VM or disk creation failures
    - **Solution**:
      - Verify cloud config has the required VM and disk types

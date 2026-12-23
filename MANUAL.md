@@ -92,6 +92,33 @@ The OCF Scheduler Genesis Kit supports the following parameters:
 
 - `worker_count`: Number of scheduler workers (default: 10)
 - `log_level`: Logging level (default: "info", options: "debug", "info", "warn", "error")
+- `ca_certs`: PEM certificates of extra CAs to trust (default: none). See [Certificates](#certificates)
+- `skip_ssl_validation`: Do not verify the certificates of the CF API and UAA (default: false)
+
+#### Certificates
+
+ocf-scheduler releases after 2.3.2 verify the certificates of the CF API and UAA. The smoke tests do the same. If a private CA signed those certificates, set `ca_certs` before you deploy such a release, or the scheduler stops at startup and the deploy fails.
+
+```yaml
+params:
+  ca_certs: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+```
+
+The CA can also come from vault:
+
+```yaml
+params:
+  ca_certs: (( vault "secret/path/to/ca:certificate" ))
+```
+
+The scheduler trusts these CAs along with the ones the VM already trusts, and uses them for scheduled HTTP calls too.
+
+`skip_ssl_validation: true` turns verification off for the CF API and UAA. Scheduled HTTP calls are still verified.
+
+Release 2.3.2 and earlier ignore both parameters and do not verify these certificates.
 
 #### External PostgreSQL Parameters
 

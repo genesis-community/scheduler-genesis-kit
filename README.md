@@ -163,6 +163,19 @@ params:
   log_level: debug
 ```
 
+### Certificates
+
+If a private CA signed the certificates of your Cloud Foundry, set it with the `ca_certs` param:
+```yaml
+params:
+  ca_certs: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+```
+
+See [Certificates in the manual](MANUAL.md#certificates) for the releases that need it, and for `skip_ssl_validation`.
+
 ### Cloud Config Requirements
 
 The scheduler service is golang-based and requires:
