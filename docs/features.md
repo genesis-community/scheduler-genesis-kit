@@ -23,7 +23,7 @@ params:
   pg_password: "superSecretPassword"
   pg_hostname: "my-database-host.example.com"
   pg_port:     "5432"
-  pg_sslmode:  "disable"
+  pg_sslmode:  "verify-full"
   pg_database: "scheduler"
 ```
 
@@ -45,7 +45,7 @@ safe set secret/myenv/ocf-scheduler/db \
   username="scheduler" \
   password="superSecretPassword" \
   scheme="postgres://" \
-  sslmode="disable" \
+  sslmode="verify-full" \
   database="scheduler"
 ```
 
