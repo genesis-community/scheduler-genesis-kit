@@ -32,6 +32,8 @@ sub cmd_details {
 	"The service is never enabled for every org.\n".
 	"Requires that the CF CLI is installed, and that the environment uses the\n".
 	"service-broker feature.\n".
+	"The certificate of the CF API is verified, unless params.skip_ssl_validation\n".
+	"is true. If a private CA signed it, this machine has to trust that CA.\n".
 	"Supports the following options:\n".
 	"[[  #y{-o ORG}             >>Enable access for this org, and ignore params.broker_orgs. May be repeated\n".
 	"[[  #y{--prune}            >>Disable access for any org that is not in the list";
@@ -144,9 +146,15 @@ sub cf_login {
 	my $password = $self->{cf_exodus}{admin_password}
 		or bail("Could not find admin_password in CF exodus data");
 
+	# The admin login goes to this API, so verify its certificate unless the
+	# environment says not to.  The value can be a boolean or text.
+	my $skip = ($self->env->lookup('params.skip_ssl_validation', 0) // '') =~ /^(1|true)$/;
 	run(
-		{onfailure => "Failed to set CF API endpoint", interactive => 1},
-		'cf api "$1" --skip-ssl-validation',
+		{
+			onfailure => "Failed to set CF API endpoint. If a private CA signed its certificate, this machine has to trust that CA",
+			interactive => 1
+		},
+		$skip ? 'cf api "$1" --skip-ssl-validation' : 'cf api "$1"',
 		"https://api.$system_domain"
 	);
 

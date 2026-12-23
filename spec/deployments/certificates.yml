@@ -1,0 +1,15 @@
+---
+kit:
+  name:    dev
+  version: latest
+  features: []
+
+genesis:
+  env: certificates
+
+params:
+  ca_certs: |
+    -----BEGIN CERTIFICATE-----
+    bm90LWEtcmVhbC1jZXJ0
+    -----END CERTIFICATE-----
+  skip_ssl_validation: true

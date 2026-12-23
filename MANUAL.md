@@ -92,6 +92,37 @@ The OCF Scheduler Genesis Kit supports the following parameters:
 
 - `worker_count`: Number of scheduler workers (default: 10)
 - `log_level`: Logging level (default: "info", options: "debug", "info", "warn", "error")
+- `ca_certs`: PEM certificates of extra CAs to trust, as one text or a list (default: none). See [Certificates](#certificates)
+- `skip_ssl_validation`: Do not verify the certificates of the CF API and UAA, in the deployment and in the `bind-scheduler` addon (default: false)
+
+#### Certificates
+
+**Release 2.3.2 and earlier ignore both parameters and do not verify any of these certificates.** The kit still installs those releases, so both parameters take effect only when it moves to a later one.
+
+ocf-scheduler releases after 2.3.2 verify the certificates of the CF API and UAA. The smoke tests do the same. If a private CA signed those certificates, set `ca_certs` before you deploy such a release, or the scheduler stops at startup and the deploy fails. If only the certificate of UAA cannot be verified, the scheduler starts, but answers every request with 401.
+
+**Scheduled HTTP calls are verified too.** Before, a call to a server with a private, expired, or wrong-name certificate worked; with such a release it fails. `ca_certs` helps with a private CA only; the other certificates have to be replaced. A call that is redirected from `https` to `http` also fails, because its `Authorization` header would be sent without encryption.
+
+```yaml
+params:
+  ca_certs: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+```
+
+The CA can also come from vault:
+
+```yaml
+params:
+  ca_certs: (( vault "secret/path/to/ca:certificate" ))
+```
+
+The scheduler trusts these CAs along with the ones the VM already trusts, for every host it connects to: the CF API, UAA, the servers of scheduled HTTP calls, and an external database when `pg_sslmode` is `verify-ca` or `verify-full`. Whoever holds the key of such a CA can impersonate any of those servers, so add only CAs that you trust that far.
+
+`skip_ssl_validation: true` turns verification off for the CF API and UAA. Scheduled HTTP calls are still verified. Use it for testing only: someone on the network between the scheduler and those servers can then read the users' tokens, the CF admin password of the smoke tests, and the client secret, which gives admin access to all of Cloud Foundry. They can also pose as UAA to get in as an admin.
+
+The `bind-scheduler` addon verifies the certificate of the CF API with every release. It runs on your machine, so that machine has to trust a private CA itself.
 
 #### External PostgreSQL Parameters
 
@@ -165,14 +196,15 @@ params:
 Make sure to set up your vault accordingly:
 
 ```bash
+# safe asks for the password
 safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-postgres-server.example.com" \
   port="5432" \
   username="scheduler" \
-  password="secure-password" \
   scheme="postgres://" \
   sslmode="verify-full" \
-  database="scheduler"
+  database="scheduler" \
+  password
 ```
 
 ## Ubuntu Resolute Stemcells
@@ -450,6 +482,8 @@ To upgrade to a newer version:
    ```bash
    genesis deploy myenv
    ```
+
+The internal PostgreSQL used to have a fixed password. The next deploy changes it to the one that the kit generated in vault, at `role:password` under the environment's path. The scheduler gets the new one in the same deploy. Give it to anything else that connects to that database, such as a backup job.
 
 ### Monitoring
 

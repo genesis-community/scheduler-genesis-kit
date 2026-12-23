@@ -31,6 +31,15 @@ var _ = Describe("Scheduler Kit", func() {
 		})
 	})
 
+	Describe("certificates", func() {
+		Test(Environment{
+			Name:        "certificates",
+			Exodus:      "certificates",
+			CloudConfig: "aws",
+			CPI:         "aws",
+		})
+	})
+
 	Describe("service-broker", func() {
 		Test(Environment{
 			Name:        "service-broker",

@@ -117,14 +117,15 @@ By default, an internal (colocated) PostgreSQL database is deployed. You can con
 
 Add credentials to vault:
 ```bash
+# safe asks for the password
 safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-database-host.example.com" \
   port="5432" \
   username="scheduler" \
-  password="superSecretPassword" \
   scheme="postgres://" \
   sslmode="verify-full" \
-  database="scheduler"
+  database="scheduler" \
+  password
 ```
 
 #### Using the `external-postgres` feature:
@@ -162,6 +163,19 @@ The log level defaults to `info` and can be set using the `log_level` param:
 params:
   log_level: debug
 ```
+
+### Certificates
+
+If a private CA signed the certificates of your Cloud Foundry, set it with the `ca_certs` param:
+```yaml
+params:
+  ca_certs: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+```
+
+See [Certificates in the manual](MANUAL.md#certificates) for the releases that need it, and for `skip_ssl_validation`.
 
 ### Cloud Config Requirements
 

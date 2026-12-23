@@ -6,7 +6,7 @@ This document details the available features of the OCF Scheduler Genesis Kit.
 
 ### Internal PostgreSQL (Default)
 
-By default, the kit deploys a colocated PostgreSQL instance on the scheduler VM. This is suitable for development, testing, and small-scale production deployments.
+By default, the kit deploys a colocated PostgreSQL instance on the scheduler VM. This is suitable for development, testing, and small-scale production deployments. The kit generates its password in vault, and every deploy applies it.
 
 ### `external-postgres`
 
@@ -39,14 +39,15 @@ features:
 
 **Vault configuration:**
 ```bash
+# safe asks for the password
 safe set secret/myenv/ocf-scheduler/db/scheduler \
   hostname="my-database-host.example.com" \
   port="5432" \
   username="scheduler" \
-  password="superSecretPassword" \
   scheme="postgres://" \
   sslmode="verify-full" \
-  database="scheduler"
+  database="scheduler" \
+  password
 ```
 
 The following vault paths are used:

@@ -44,11 +44,13 @@ instance_groups:
     name: scheduler
     properties:
       scheduler:
+        ca_certs: ""
         cf:
           api: https://api.sys.example.com
         log_level: info
         postgres:
-          uri: postgres://scheduler:scheduler@127.0.0.1:5432/scheduler?sslmode=disable
+          uri: postgres://scheduler:<!{meta.vault}/role:password!>@127.0.0.1:5432/scheduler?sslmode=disable
+        skip_ssl_validation: false
         uaa:
           client_id: app_scheduler
           client_secret: not-a-real-secret
@@ -63,7 +65,7 @@ instance_groups:
         port: "5432"
         roles:
         - name: scheduler
-          password: scheduler
+          password: <!{meta.vault}/role:password!>
         version: 16
     provides:
       postgres:
@@ -105,8 +107,10 @@ instance_groups:
     properties:
       cf:
         api: https://api.sys.example.com
+        ca_certs: ""
         organization: system
         password: not-a-real-password
+        skip_ssl_validation: false
         space: system
         username: admin
     release: ocf-scheduler
