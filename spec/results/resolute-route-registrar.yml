@@ -49,7 +49,7 @@ instance_groups:
           api: https://api.sys.example.com
         log_level: info
         postgres:
-          uri: postgres://scheduler:scheduler@127.0.0.1:5432/scheduler?sslmode=disable
+          uri: postgres://scheduler:<!{meta.vault}/role:password!>@127.0.0.1:5432/scheduler?sslmode=disable
         skip_ssl_validation: false
         uaa:
           client_id: app_scheduler
@@ -65,7 +65,7 @@ instance_groups:
         port: "5432"
         roles:
         - name: scheduler
-          password: scheduler
+          password: <!{meta.vault}/role:password!>
         version: 16
     provides:
       postgres:
