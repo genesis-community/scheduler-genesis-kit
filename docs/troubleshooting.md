@@ -91,6 +91,7 @@ This guide helps troubleshoot common issues with the OCF Scheduler deployment an
 The addon needs the `service-broker` feature and ocf-scheduler 2.2.0 or later. If the environment lacks the feature, the addon stops and says so.
 
 **Symptoms and fixes**:
+- "Failed to set CF API endpoint" with a certificate error means this machine does not trust the CA of the CF API. Add the CA to the machine's trusted certificates. The addon skips the check only when `params.skip_ssl_validation` is `true`.
 - "Could not find broker_url in the scheduler exodus data" means the environment has not been deployed since the feature was added. Deploy it, then run the addon again.
 - A `404 Not Found` from `/v2/catalog` means the deployed release is older than 2.2.0, or `scheduler.broker.enabled` is false. Check the release version with `bosh -d myenv-scheduler releases`.
 - A `401` from Cloud Controller means the registered broker password no longer matches vault. Run the addon again, because it updates an existing broker.

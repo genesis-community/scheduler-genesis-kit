@@ -190,6 +190,8 @@ You can use the scheduler API directly from your application for more advanced s
 
 The scheduler uses CF UAA for authentication. You need a valid CF OAuth token.
 
+The examples below send passwords and tokens, so they verify the server's certificate. If a private CA signed it, add `--cacert /path/to/ca.pem` to each `curl` command. Do not use `-k`: it lets someone on the network read what you send.
+
 #### Get a Token Using CF CLI
 
 ```bash
@@ -202,11 +204,14 @@ This returns: `bearer eyJhbGci...`
 #### Get a Token Programmatically
 
 ```bash
-# Using CF user credentials
-curl -k -X POST -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=password&username=USERNAME&password=PASSWORD" \
-  https://uaa.<cf-system-domain>/oauth/token \
-  -u "cf:"
+# Using CF user credentials. Type the password at `read`; curl gets it on
+# stdin, so it is on no command line.
+read -rs CF_USER_PASSWORD
+printf '%s' "${CF_USER_PASSWORD}" | curl -X POST -u "cf:" \
+  -d "grant_type=password" \
+  --data-urlencode "username=USERNAME" \
+  --data-urlencode "password@-" \
+  https://uaa.<cf-system-domain>/oauth/token
 ```
 
 #### Get a Token Using Client Credentials
@@ -214,8 +219,9 @@ curl -k -X POST -H "Content-Type: application/x-www-form-urlencoded" \
 If you have a UAA client configured:
 
 ```bash
-curl -k -X POST -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=client_credentials&client_id=CLIENT_ID&client_secret=CLIENT_SECRET" \
+# curl asks for the client secret
+curl -X POST -u "CLIENT_ID" \
+  -d "grant_type=client_credentials" \
   https://uaa.<cf-system-domain>/oauth/token
 ```
 
@@ -241,7 +247,7 @@ The scheduler exposes RESTful endpoints for managing jobs and calls.
 TOKEN=$(cf oauth-token)
 APP_GUID=$(cf app my-app --guid)
 
-curl -k -X POST \
+curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: ${TOKEN}" \
   -d '{
@@ -272,7 +278,7 @@ Response:
 SPACE_GUID=$(cf space dev --guid)
 TOKEN=$(cf oauth-token)
 
-curl -k -X GET \
+curl -X GET \
   -H "Authorization: ${TOKEN}" \
   https://scheduler.<cf-system-domain>/jobs?space_guid=${SPACE_GUID}
 ```
@@ -284,7 +290,7 @@ curl -k -X GET \
 TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
-curl -k -X GET \
+curl -X GET \
   -H "Authorization: ${TOKEN}" \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}
 ```
@@ -296,7 +302,7 @@ curl -k -X GET \
 TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
-curl -k -X POST \
+curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: ${TOKEN}" \
   -d '{
@@ -314,7 +320,7 @@ curl -k -X POST \
 TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
-curl -k -X POST \
+curl -X POST \
   -H "Authorization: ${TOKEN}" \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}/execute
 ```
@@ -326,7 +332,7 @@ curl -k -X POST \
 TOKEN=$(cf oauth-token)
 JOB_GUID="01234567-89ab-cdef-0123-456789abcdef"
 
-curl -k -X DELETE \
+curl -X DELETE \
   -H "Authorization: ${TOKEN}" \
   https://scheduler.<cf-system-domain>/jobs/${JOB_GUID}
 ```
