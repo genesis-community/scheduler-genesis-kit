@@ -97,11 +97,11 @@ The OCF Scheduler Genesis Kit supports the following parameters:
 
 #### Certificates
 
-**Release 2.3.2 and earlier ignore both parameters and do not verify any of these certificates.** The kit still installs those releases, so both parameters take effect only when it moves to a later one.
+**ocf-scheduler 2.3.2 and earlier ignore both parameters and do not verify any of these certificates.** The kit installed those until it moved to release 2.4.0.
 
-ocf-scheduler releases after 2.3.2 verify the certificates of the CF API and UAA. The smoke tests do the same. If a private CA signed those certificates, set `ca_certs` before you deploy such a release, or the scheduler stops at startup and the deploy fails. If only the certificate of UAA cannot be verified, the scheduler starts, but answers every request with 401.
+Release 2.4.0 verifies the certificates of the CF API and UAA. The smoke tests do the same. If a private CA signed those certificates, set `ca_certs` before you deploy, or the scheduler stops at startup and the deploy fails. If only the certificate of UAA cannot be verified, the scheduler starts, but answers every request with 401.
 
-**Scheduled HTTP calls are verified too.** Before, a call to a server with a private, expired, or wrong-name certificate worked; with such a release it fails. `ca_certs` helps with a private CA only; the other certificates have to be replaced. A call that is redirected from `https` to `http` also fails, because its `Authorization` header would be sent without encryption.
+**Scheduled HTTP calls are verified too.** Before, a call to a server with a private, expired, or wrong-name certificate worked; now it fails. `ca_certs` helps with a private CA only; the other certificates have to be replaced. A call that is redirected from `https` to `http` on another host or port also fails, because its `Authorization` header would be sent without encryption.
 
 ```yaml
 params:
@@ -222,11 +222,9 @@ params:
 
 The feature is experimental, so we recommend trying it on a canary scheduler before we point anything real at it. It sets the stemcell `os` to `ubuntu-resolute`, and `stemcell_version` still selects the version, which defaults to `latest`. We pin it to a resolute version such as `"0.184"` so that the environment stays on a known build when a newer stemcell is uploaded. The feature works the same with or without `ocfp`. Because the feature owns the stemcell os, an environment that sets `params.stemcell_os` to anything else is refused, and so is an environment that sets it to `ubuntu-resolute` without the feature.
 
-Resolute ships without runit, so the `chpst` command is missing. The ocf-scheduler release calls `chpst` in `jobs/scheduler/templates/bin/ctl.erb`, which is a plain control script that does not run under bpm, and that means the scheduler job cannot start on resolute. Release 2.0.0, the version this kit pinned before 2.1.1, has the problem, and so does every release before it.
+Resolute ships without runit, so the `chpst` command is missing. ocf-scheduler 2.0.0 and earlier call it in a plain control script that does not run under bpm, so their scheduler job cannot start on resolute. Later releases, including the one the kit installs, do not.
 
-For that reason the feature pins ocf-scheduler 2.3.2, which no longer calls `chpst`, in place of the default pin. The pin applies only when the feature is on, so noble deployments keep the default release 2.1.1. The director must be able to fetch release 2.3.2 from its release URL, or already hold it, before we deploy.
-
-The bpm release is the second change. This kit pins bpm 1.4.26, and bpm releases older than 1.4.41 bundle a tini package that fails to compile on resolute. Under the feature the kit pins bpm 1.4.41 instead, and only when the route registrar is part of the deployment, because that is the one place the manifest carries the bpm release. The bosh-dns-aliases release, version 0.0.4, needs no change.
+The bpm release has to change. This kit pins bpm 1.4.26, and bpm releases older than 1.4.41 bundle a tini package that fails to compile on resolute. Under the feature the kit pins bpm 1.4.41 instead, and only when the route registrar is part of the deployment, because that is the one place the manifest carries the bpm release. The bosh-dns-aliases release, version 0.0.4, needs no change.
 
 When the kit deploys its internal PostgreSQL, the feature also pins postgres-release 57.0.0 with `databases.version` set to 16, because release 51 does not build on resolute and release 57 would otherwise default to PostgreSQL 18, so pinning 16 keeps the existing data directory on its current major version.
 
@@ -307,7 +305,7 @@ Apps can also call an HTTP endpoint, such as an app route, on a schedule. We cre
 
 ### Registering the Service Broker
 
-Release 2.2.0 and later can speak the Open Service Broker API, so we can register the scheduler with Cloud Foundry and let developers create a service instance and bind their apps to it. The broker is off unless we add the `service-broker` feature to the environment. The feature also needs `cf-route-registrar` or `ocfp`, because Cloud Controller reaches the broker through the scheduler route, and the check hook refuses the feature without one of them. The feature also pins ocf-scheduler 2.3.2 in place of the default pin, so the director must be able to fetch that release from its release URL, or already hold it, before we deploy.
+Release 2.2.0 and later can speak the Open Service Broker API, so we can register the scheduler with Cloud Foundry and let developers create a service instance and bind their apps to it. The broker is off unless we add the `service-broker` feature to the environment. The feature also needs `cf-route-registrar` or `ocfp`, because Cloud Controller reaches the broker through the scheduler route, and the check hook refuses the feature without one of them.
 
 When the feature is on, the kit generates the broker password in vault and gives the scheduler the broker username, the password, and the scheduler URL. It also publishes `broker_url`, `broker_username`, and `broker_password` in the scheduler's exodus data, which is where the `bind-scheduler` addon reads them. A service instance turns the scheduler on for one space, and each space can hold only one instance. A binding gives one app permission to be scheduled, and it returns the scheduler URL without any secret, because developers still authenticate to the scheduler with their own tokens.
 
