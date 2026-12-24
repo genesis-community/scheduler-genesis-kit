@@ -126,9 +126,9 @@ instance_groups:
 name: route-tls-scheduler
 releases:
 - name: ocf-scheduler
-  sha1: 524d6a1074c3097e2fa5cbf35b416608529b3f49
-  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.1.1/ocf-scheduler-2.1.1.tgz
-  version: 2.1.1
+  sha1: 2dc169146b5888f4ce83a2fe92b2c316f3ac232d
+  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.0/ocf-scheduler-2.4.0.tgz
+  version: 2.4.0
 - name: routing
   sha1: sha256:1409f3a0e56d89683f50c2d6c0fcb38d1a297c3710b3c067fb75182e7a7df356
   url: https://bosh.io/d/github.com/cloudfoundry/routing-release?v=0.343.0

@@ -123,9 +123,9 @@ instance_groups:
 name: resolute-route-registrar-scheduler
 releases:
 - name: ocf-scheduler
-  sha1: 9e084baf4b2f738523c7d4a85124bb7db0d7c2f7
-  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.3.2/ocf-scheduler-2.3.2.tgz
-  version: 2.3.2
+  sha1: 2dc169146b5888f4ce83a2fe92b2c316f3ac232d
+  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.0/ocf-scheduler-2.4.0.tgz
+  version: 2.4.0
 - name: routing
   sha1: sha256:1409f3a0e56d89683f50c2d6c0fcb38d1a297c3710b3c067fb75182e7a7df356
   url: https://bosh.io/d/github.com/cloudfoundry/routing-release?v=0.343.0

@@ -76,9 +76,9 @@ instance_groups:
 name: resolute-scheduler
 releases:
 - name: ocf-scheduler
-  sha1: 9e084baf4b2f738523c7d4a85124bb7db0d7c2f7
-  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.3.2/ocf-scheduler-2.3.2.tgz
-  version: 2.3.2
+  sha1: 2dc169146b5888f4ce83a2fe92b2c316f3ac232d
+  url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.0/ocf-scheduler-2.4.0.tgz
+  version: 2.4.0
 - name: postgres
   sha1: sha256:fc5f73f57a6b9e7208e4293a7fb7faf11e4fb8fc8bb79db80d0d97e41ab1ee2a
   url: https://bosh.io/d/github.com/cloudfoundry/postgres-release?v=57.0.0

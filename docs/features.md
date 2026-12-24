@@ -75,7 +75,7 @@ features:
 
 Encrypts the connection from the Cloud Foundry router to the scheduler. Without it, that connection is plain HTTP, and users' tokens and the broker password cross the network unencrypted. It needs either `cf-route-registrar` or `ocfp`.
 
-**Release 2.3.2 and earlier cannot serve over TLS.** With one of them, the route stops working when this feature is on. Use it only with a later release.
+It needs ocf-scheduler 2.4.0 or later, which the kit installs. Earlier releases cannot serve over TLS, and the route stops working with one of them.
 
 The scheduler serves with a certificate that the Cloud Foundry kit issues, so turn it on in this order:
 
@@ -106,7 +106,7 @@ The kit generates the broker password in vault and publishes `broker_url`, `brok
 | internal-postgres (default) + cf-route-registrar | Yes | Standard deployment |
 | external-postgres + cf-route-registrar | Yes | Production recommended |
 | external-postgres-vault + cf-route-registrar | Yes | Most secure option |
-| route-tls + cf-route-registrar or ocfp | Yes | Encrypts the route; needs a release after 2.3.2 |
+| route-tls + cf-route-registrar or ocfp | Yes | Encrypts the route |
 | external-postgres + external-postgres-vault | No | Use one database config method |
 
 ## Feature Details
