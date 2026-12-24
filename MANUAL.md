@@ -276,11 +276,7 @@ The OCF Scheduler provides a CF CLI plugin for managing scheduled jobs. Install 
 genesis do myenv setup-cf-plugin
 ```
 
-Add the `-f` flag to force installation over an existing version:
-
-```bash
-genesis do myenv setup-cf-plugin -f
-```
+This installs the latest release of the plugin into the cf CLI on the machine you run it on, and replaces a plugin that is already installed. Other people install it on their own machines, as the plugin's README describes under [How to install](https://github.com/cloudfoundry-community/ocf-scheduler-cf-plugin#how-to-install).
 
 ### Using the Scheduler from Cloud Foundry
 
@@ -524,4 +520,4 @@ Common issues and their solutions:
 **Solutions**:
 - Verify CF CLI version compatibility (v7+ recommended)
 - Check for plugin conflicts: `cf plugins`
-- Reinstall the plugin with force flag: `genesis do myenv setup-cf-plugin -f`
+- Reinstall the plugin: `genesis do myenv setup-cf-plugin`

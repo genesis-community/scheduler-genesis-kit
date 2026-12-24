@@ -10,22 +10,23 @@ Installs the OCF Scheduler plugin for the Cloud Foundry CLI, which allows you to
 
 **Usage:**
 ```bash
-# Install the plugin
 genesis do myenv setup-cf-plugin
-
-# Force reinstallation (overwrite existing plugin)
-genesis do myenv setup-cf-plugin -f
 ```
 
 **What it does:**
-1. Checks if the CF Community plugin repository is registered, adds it if not
-2. Installs the `ocf-scheduler-cf-plugin` from the Starkandwayne repository
-3. If the plugin is already installed, it will check for updates unless forced with `-f`
+1. Asks GitHub for the latest release of [ocf-scheduler-cf-plugin](https://github.com/cloudfoundry-community/ocf-scheduler-cf-plugin)
+2. Downloads the file for the operating system and processor of the machine you run it on
+3. Installs it into the cf CLI of the user who runs it, and replaces a plugin that is already installed
 4. Displays the installed plugin information
 
+The addon always installs the latest plugin, whichever version of the scheduler is deployed. It replaces an installed plugin with or without the `-f` option, which remains only so that older scripts keep working.
+
+It installs the plugin only on the machine you run it on. Other people install it on their own machines, as the plugin's README describes under [How to install](https://github.com/cloudfoundry-community/ocf-scheduler-cf-plugin#how-to-install).
+
 **Requirements:**
-- Cloud Foundry CLI installed on the local machine
-- Internet access to download the plugin
+- Linux or macOS
+- Cloud Foundry CLI, `curl` and `jq` installed on the local machine
+- Internet access to `api.github.com` and `github.com`
 
 ### `bind-scheduler`
 
