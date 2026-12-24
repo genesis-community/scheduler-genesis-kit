@@ -11,11 +11,8 @@ After successfully deploying the OCF Scheduler, you need to complete these post-
 The OCF Scheduler provides a CF CLI plugin that enables you to manage scheduled jobs directly from the command line.
 
 ```bash
-# Install the scheduler plugin
+# Install the latest scheduler plugin, or replace an older one
 genesis do myenv setup-cf-plugin
-
-# Force reinstallation if you want to update an existing plugin
-genesis do myenv setup-cf-plugin -f
 ```
 
 **Verification**:

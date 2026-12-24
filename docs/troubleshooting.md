@@ -57,10 +57,6 @@ This guide helps troubleshoot common issues with the OCF Scheduler deployment an
      - Verify CF API is accessible
      - Try logging in manually with the same credentials
 
-3. **Plugin Repository Issues**
-   - **Symptom**: "Could not connect to plugin repo" errors
-   - **Solution**: Check internet connectivity or proxy settings
-
 ## Addon Script Issues
 
 ### `setup-cf-plugin` Failures
@@ -71,16 +67,16 @@ This guide helps troubleshoot common issues with the OCF Scheduler deployment an
 
 **Common causes and solutions**:
 
-1. **Plugin Repository Connection**
-   - **Symptom**: "Unable to connect to repository" errors
+1. **No Connection to GitHub**
+   - **Symptom**: "Failed to fetch or parse release version from GitHub API" or "Failed to download plugin" errors
    - **Solution**:
-     - Check internet connectivity
+     - Check that the machine can reach `api.github.com` and `github.com`
      - Verify proxy settings or firewall rules
-     - Try manually running `cf add-plugin-repo CF-Community http://plugins.cloudfoundry.org`
+     - Install the plugin by hand, as its README describes under [How to install](https://github.com/cloudfoundry-community/ocf-scheduler-cf-plugin#how-to-install)
 
-2. **Plugin Installation Conflict**
-   - **Symptom**: "Plugin already exists" errors
-   - **Solution**: Use the `-f` flag to force reinstallation
+2. **Missing `jq`**
+   - **Symptom**: "Failed to fetch or parse release version from GitHub API", although the machine can reach GitHub
+   - **Solution**: Install `jq` on the machine that runs the addon
 
 3. **CF CLI Version Incompatibility**
    - **Symptom**: Plugin installed but commands fail
@@ -171,7 +167,7 @@ The addon needs the `service-broker` feature and ocf-scheduler 2.2.0 or later. I
 
 2. **Plugin Version Mismatch**
    - **Symptom**: Commands fail or behave incorrectly
-   - **Solution**: Reinstall the plugin with `genesis do myenv setup-cf-plugin -f`
+   - **Solution**: Install the latest plugin with `genesis do myenv setup-cf-plugin`
 
 3. **Service Instance Not Bound**
    - **Symptom**: "No scheduler services found" errors

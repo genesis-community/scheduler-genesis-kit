@@ -55,9 +55,9 @@ After deploying the scheduler, you'll need to:
 
 1. **Install CF CLI Scheduler Plugin**:
    ```bash
-   genesis do myenv setup-cf-plugin [-f]
+   genesis do myenv setup-cf-plugin
    ```
-   This adds the OCF scheduler plugin to your CF CLI.
+   This adds the latest OCF scheduler plugin to your CF CLI, or replaces an older one.
 
 2. **Register the Service Broker** (only with the `service-broker` feature):
    ```bash
