@@ -126,7 +126,7 @@ instance_groups:
 name: route-tls-scheduler
 releases:
 - name: ocf-scheduler
-  sha1: 2dc169146b5888f4ce83a2fe92b2c316f3ac232d
+  sha1: sha256:758c1fbcea25c2d3318354eb3a642c6f90427ddb85d03b2a782655ae9473e875
   url: https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.0/ocf-scheduler-2.4.0.tgz
   version: 2.4.0
 - name: routing
@@ -138,11 +138,11 @@ releases:
   url: https://bosh.io/d/github.com/cloudfoundry/bpm-release?v=1.4.26
   version: 1.4.26
 - name: bosh-dns-aliases
-  sha1: 55b3dced813ff9ed92a05cda02156e4b5604b273
+  sha1: sha256:27ef8965dc4f1633479613743e782566e3b7fba5d28dad3d50488c2919eac0da
   url: https://bosh.io/d/github.com/cloudfoundry/bosh-dns-aliases-release?v=0.0.4
   version: 0.0.4
 - name: postgres
-  sha1: 84ca2cd0773d2bcb92872773a330a5c087d9eebb
+  sha1: sha256:1aeffa9adb343121e9c96205bdce4b573317028d899a3b7205147fc9d9db5247
   url: https://bosh.io/d/github.com/cloudfoundry/postgres-release?v=51
   version: "51"
 stemcells:
