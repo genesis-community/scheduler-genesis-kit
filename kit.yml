@@ -1,5 +1,5 @@
 name:    scheduler
-version: 2.0.0
+version: 2.1.0
 author:  Wayne E. Seguin <wayneeseguin@starkandwayne.com>
 docs:    https://github.com/cloudfoundry-community/scheduler-boshrelease
 code:    https://github.com/genesis-community/scheduler-genesis-kit

@@ -286,7 +286,7 @@ genesis do myenv setup-cf-plugin -f
 
 Apps use the scheduler through the OCF Scheduler plugin for the cf CLI, which we install with `genesis do myenv setup-cf-plugin` as described above. The plugin commands authenticate with your own Cloud Foundry token. A deployment without the `service-broker` feature needs no service instance or service binding, and the scheduler does not appear in `cf marketplace`. To offer the scheduler as a marketplace service, we turn on the `service-broker` feature, as described in the next section.
 
-Release 2.1.1 limits each caller to their own spaces. A caller without `cloud_controller.admin` needs the space developer role in the space of the app, job, or call they name. The scheduler answers 403 when someone lists or creates in another space, and 404 when they name another tenant's job, call, or schedule. It still stores a call's `auth_header` and sends it when the call runs, but no response ever returns it. The default pin is 2.1.1, and the resolute and service-broker features pin 2.3.2, which keeps the same checks.
+Release 2.1.1 limits each caller to their own spaces. A caller without `cloud_controller.admin` needs the space developer role in the space of the app, job, or call they name. The scheduler answers 403 when someone lists or creates in another space, and 404 when they name another tenant's job, call, or schedule. It still stores a call's `auth_header` and sends it when the call runs, but no response ever returns it. Later releases, including the one the kit installs, keep the same checks.
 
 The following example creates a job for an app, runs it once, and schedules it to run every day at 2 AM.
 
