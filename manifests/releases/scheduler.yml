@@ -1,5 +1,5 @@
 releases:
   - name: ocf-scheduler
-    version: 2.4.0
-    url:     https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.0/ocf-scheduler-2.4.0.tgz
-    sha1:    sha256:758c1fbcea25c2d3318354eb3a642c6f90427ddb85d03b2a782655ae9473e875
+    version: 2.4.1
+    url:     https://github.com/cloudfoundry-community/ocf-scheduler-boshrelease/releases/download/v2.4.1/ocf-scheduler-2.4.1.tgz
+    sha1:    sha256:66339088b4b7f98be0bd90c773a356123f5f21c5f25ace3936b6a4697bf5b4bc
